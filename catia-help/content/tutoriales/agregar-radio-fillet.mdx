@@ -1,0 +1,30 @@
+---
+titulo: "Cómo agregar un radio (fillet) a una pieza"
+resumen: "Usa la herramienta Edge Fillet para redondear aristas sin romper el modelo paramétrico."
+software: "catia"
+modulo: "Part Design"
+nivel: "principiante"
+youtubeId: "dQw4w9WgXcQ"
+etiquetas: ["radio", "fillet", "redondeo", "part design", "aristas"]
+---
+
+## El problema
+
+Necesitas redondear una arista de tu pieza (un "radio" en términos de diseño automotriz) y no encuentras la herramienta, o al aplicarla CATIA marca error.
+
+## La solución
+
+1. En el workbench **Part Design**, selecciona la arista que quieres redondear.
+2. Ve a **Insert > Dress-Up Features > Edge Fillet** (o usa el ícono correspondiente en la barra de herramientas).
+3. En el cuadro de diálogo, define el **Radius** (radio) deseado.
+4. Confirma con **OK**.
+
+## Por qué falla frecuentemente
+
+- **Geometría insuficiente**: si el radio que pides es más grande que la cara adyacente, CATIA no puede generar el fillet. Reduce el valor o revisa la geometría base.
+- **Orden de features**: si agregas el fillet demasiado pronto en el árbol de construcción y luego modificas geometría anterior, puede romperse. Como regla general, agrega los fillets casi al final del árbol de features.
+- **Aristas tangentes**: si seleccionas solo una arista de una cadena de aristas tangentes, activa la opción **Tangency propagation** para que el radio se aplique de forma continua.
+
+## Tip de diseño automotriz
+
+Para piezas que van a producción, evita radios menores a la tolerancia de tu proceso de manufactura (por ejemplo, un radio de 0.5 mm puede no ser fabricable en cierto tipo de troquelado). Consulta la ficha de tu proceso antes de definir el valor.
